@@ -6,11 +6,11 @@
 #    By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/07 19:00:00 by gkambarb          #+#    #+#              #
-#    Updated: 2026/12/07 19:00:00 by gkambarb         ###   ########.fr        #
+#    Updated: 2026/12/07 19:29:29 by gkambarb         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME = ex00
+NAME = easyfind
 
 CXX = c++
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98
