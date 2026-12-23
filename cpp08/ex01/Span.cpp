@@ -56,12 +56,12 @@ unsigned int Span::shortestSpan(void) const
     std::sort(sorted.begin(), sorted.end());
 
     unsigned int shortest = static_cast<unsigned int>(
-        static_cast<long>(sorted[1]) - static_cast<long>(sorted[0]));
+        static_cast<long>(sorted.at(1)) - static_cast<long>(sorted.at(0)));
 
     for (std::vector<int>::size_type i = 2; i < sorted.size(); ++i)
     {
         unsigned int diff = static_cast<unsigned int>(
-            static_cast<long>(sorted[i]) - static_cast<long>(sorted[i - 1]));
+            static_cast<long>(sorted.at(i)) - static_cast<long>(sorted.at(i - 1)));
 
         if (diff < shortest)
             shortest = diff;
