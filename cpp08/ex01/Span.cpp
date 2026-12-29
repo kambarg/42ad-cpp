@@ -12,6 +12,7 @@
 
 #include "Span.hpp"
 #include <algorithm>
+#include <climits>
 
 Span::Span(void) : _maxSize(0)
 {
@@ -51,22 +52,20 @@ unsigned int Span::shortestSpan(void) const
     if (_numbers.size() < 2)
         throw Span::NoSpanException();
 
-    std::vector<int> sorted(_numbers);
-
+    std::vector<int> sorted = _numbers;
     std::sort(sorted.begin(), sorted.end());
 
-    unsigned int shortest = static_cast<unsigned int>(
-        static_cast<long>(sorted.at(1)) - static_cast<long>(sorted.at(0)));
+    unsigned int minSpan = UINT_MAX;
 
-    for (std::vector<int>::size_type i = 2; i < sorted.size(); ++i)
+    for (size_t i = 1; i < sorted.size(); ++i)
     {
-        unsigned int diff = static_cast<unsigned int>(
-            static_cast<long>(sorted.at(i)) - static_cast<long>(sorted.at(i - 1)));
+        unsigned int diff =
+            static_cast<unsigned int>(sorted.at(i))
+            - static_cast<unsigned int>(sorted.at(i - 1));
 
-        if (diff < shortest)
-            shortest = diff;
+        minSpan = std::min(minSpan, diff);
     }
-    return shortest;
+    return minSpan;
 }
 
 unsigned int Span::longestSpan(void) const
